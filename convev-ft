@@ -1,0 +1,15 @@
+#!/bin/bash
+
+if [ $# -ne 2 ]; then
+	echo "Usage: $0 filetype /path/to/file"
+	exit 1
+fi
+
+filetype="$1"
+input_file="$2"
+filename=$(basename "$input_file")
+output_file="${filename%.$filetype}.mov"
+
+ffmpeg -i "$input_file" -c:v dnxhd -profile:v dnxhr_hq -pix_fmt yuv422p -c:a pcm_s16le -f mov "$output_file"
+
+#echo "conveved it :) (hopefully)"

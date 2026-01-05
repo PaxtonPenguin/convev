@@ -1,0 +1,27 @@
+#!/bin/bash
+
+if [ $# -ne 2 ]; then
+	echo "Usage $0 filetype /path/to/folder"
+	exit 1
+fi
+
+filetype="$1"
+input_folder="$2"
+output_folder="$input_folder/conveved"
+
+if [ ! -d "$output_folder" ]; then
+	mkdir "$output_folder"
+fi
+
+for video_file in "$input_folder"/*.$filetype; do
+	if [ -f "$video_file" ]; then
+		filename=$(basename "$video_file")
+		output_file="$output_folder/${filename%.$filetype}.mov"
+		
+		ffmpeg -i "$video_file" -c:v dnxhd -profile:v dnxhr_hq -pix_fmt yuv422p -c:a pcm_s16le -f mov "$output_file"
+		
+		echo "conveved $filename" 
+	fi
+done
+
+echo "everything has been conveved"

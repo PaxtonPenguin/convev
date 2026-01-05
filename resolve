@@ -1,0 +1,3 @@
+set OCL_ICD_VENDORS /etc/OpenCL/vendors/rusticl.icd
+export RUSTICL_ENABLE=iris,llvmpipe
+/opt/resolve/bin/resolve

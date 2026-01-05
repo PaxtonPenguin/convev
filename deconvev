@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#if [ $# -ne 1 ]; then
+#	echo "Usage: $0 /path/to/file"
+#	exit 1
+#fi
+
+input_file="$1"
+filename=$(basename "$input_file")
+output_file="${filename%.mov}.mp4"
+
+ffmpeg -i "$input_file" -c:v h264 -c:a aac -f mp4 "$output_file"
+
+echo "conveved well enough"
+
